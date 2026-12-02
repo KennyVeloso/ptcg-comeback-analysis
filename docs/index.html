@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How often do Pokémon TCG players recover from a two-Prize deficit? A study of Kaggle agent replays by Kenny Veloso.">
+  <meta name="theme-color" content="#173d32">
+  <title>Two Prizes down · Kenny Veloso</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to analysis</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="author" href="https://github.com/knyvzx">Kenny Veloso</a>
+      <nav aria-label="Main navigation">
+        <a href="#replays">Replay finder</a>
+        <a href="#method">Method</a>
+        <a href="https://github.com/knyvzx/ptcg-comeback-analysis">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <noscript><p class="notice">Enable JavaScript to search replays or <a href="https://github.com/knyvzx/ptcg-comeback-analysis">read the analysis on GitHub</a>.</p></noscript>
+    <div id="error" class="notice" role="alert" hidden></div>
+    <section class="intro" aria-labelledby="title">
+      <p class="dateline">Pokémon Trading Card Game &nbsp;/&nbsp; November 12, 2026 replays</p>
+      <h1 id="title">Two Prizes down</h1>
+      <p class="standfirst">How often does a player come back to win after falling two Prize cards behind?</p>
+    </section>
+    <section class="findings" aria-labelledby="findings-title">
+      <div class="main-result">
+        <h2 id="findings-title" class="section-label">Comeback rate</h2>
+        <p id="rate" class="rate">—</p>
+        <p id="rate-caption" class="result-caption">Loading game results…</p>
+      </div>
+      <div class="breakdown">
+        <h3>Win rate by Energy on the Bench at the first deficit</h3>
+        <div id="energy" class="groups"></div>
+        <p class="secondary note" id="scope"></p>
+        <details class="turn-breakdown">
+          <summary>Compare by turn of first deficit</summary>
+          <div id="groups" class="groups"></div>
+        </details>
+      </div>
+    </section>
+    <section id="replays" aria-labelledby="replays-title">
+      <div class="section-head">
+        <div><h2 id="replays-title">Replay finder</h2><p>Open a game and follow the player who fell behind.</p></div>
+        <span id="case-total" class="secondary"></span>
+      </div>
+      <div class="explorer">
+        <aside class="picker" aria-label="Filter recorded examples">
+          <label for="search">Episode number</label>
+          <input id="search" type="search" inputmode="numeric" placeholder="Search episodes" autocomplete="off">
+          <label for="outcome">Trailing player’s result</label>
+          <select id="outcome">
+            <option value="all">All results</option><option value="win">Win</option><option value="loss">Loss</option>
+          </select>
+          <p id="match-count" class="secondary count" aria-live="polite"></p>
+          <div id="case-list" class="case-list"></div>
+          <div class="paging" id="paging" hidden>
+            <button type="button" id="prev-page">Previous</button><button type="button" id="next-page">More</button>
+          </div>
+        </aside>
+        <article id="replay" aria-label="Selected replay" hidden>
+          <div class="replay-head">
+            <div><p class="section-label" id="case-id"></p><h3 id="case-title"></h3></div>
+            <a id="source-replay" href="https://www.kaggle.com/" class="source">Source replay</a>
+          </div>
+          <p id="case-caption"></p>
+          <div class="score-head"><h4>Prizes remaining</h4><span class="secondary">Fewer is ahead</span></div>
+          <div id="score" class="score"></div>
+          <div id="plot" class="plot"></div>
+          <label for="timeline" class="sr-only">Move through recorded Prize changes</label>
+          <input type="range" id="timeline" min="0" max="1" value="0">
+          <p id="moment" class="moment" aria-live="polite"></p>
+          <div class="jump-buttons">
+            <button type="button" id="jump-deficit">First deficit</button>
+            <button type="button" id="jump-lead">First lead after deficit</button>
+          </div>
+          <p id="move-status" class="move-status secondary" aria-live="polite" hidden></p>
+          <section id="decisions" class="decisions" aria-labelledby="decisions-title">
+            <h4 id="decisions-title">What would you play?</h4>
+            <label for="decision">Featured decisions in this game</label>
+            <select id="decision"></select>
+            <div id="decision-state"></div>
+            <fieldset id="guess"><legend>Choose a legal move</legend><div id="choices"></div></fieldset>
+            <button id="reveal" type="button" class="primary">Compare with the agent</button>
+            <p id="comparison" aria-live="polite"></p>
+          </section>
+        </article>
+        <p id="no-matches" class="empty" hidden>No games match these filters.</p>
+      </div>
+    </section>
+    <section id="method" class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How the count works</h2>
+      <div>
+        <p id="method-text">Read the first two-Prize deficit from the recorded board, then check who won that game.</p>
+        <p id="validation"></p>
+        <p>The source covers one day of selected AI matches. The rates describe those games and can change with the decks or agents in the sample.</p>
+        <p class="references"><a href="data/first-deficits.csv" download>Download game data (CSV)</a><a href="https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-11-12">Kaggle dataset</a><a href="https://github.com/knyvzx/ptcg-comeback-analysis">Code and analysis</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
